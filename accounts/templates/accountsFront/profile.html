@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body %}
+    <div class="bradcam_area bradcam_bg_1">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="bradcam_text">
+                        <h3>My Profile</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="job_details_area">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="job_details_header">
+                        <div class="single_jobs white-bg d-flex justify-content-between">
+                            <div class="jobs_left d-flex align-items-center">
+                                <div class="thumb">
+                                    {% if profile.image %}
+                                        <img src="{{ profile.image.url }}" alt="" style="width: 80px; height: 80px; border-radius: 50%;">
+                                    {% else %}
+                                        <img src="{% static 'img/svg_icon/1.svg' %}" alt="">
+                                    {% endif %}
+                                </div>
+                                <div class="jobs_conetent">
+                                    <h4>{{ user.username }}</h4>
+                                    <div class="links_locat d-flex align-items-center">
+                                        <div class="location">
+                                            <p> <i class="fa fa-envelope"></i> {{ user.email }}</p>
+                                        </div>
+                                        <div class="location">
+                                            <p> <i class="fa fa-phone"></i> {{ profile.phone_number }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="jobs_right">
+                                <div class="apply_now">
+                                    <a class="boxed-btn3" href="{% url 'accounts:edit_profile' %}">Edit Profile</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="descript_wrap white-bg">
+                        <div class="single_wrap">
+                            <h4>Personal Information</h4>
+                            <p>City: {{ profile.city }}</p>
+                            </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="job_sumary">
+                        <div class="summery_header">
+                            <h3>Account Summary</h3>
+                        </div>
+                        <div class="job_content">
+                            <ul>
+                                <li>Username: <span>{{ user.username }}</span></li>
+                                <li>Email: <span>{{ user.email }}</span></li>
+                                <li>City: <span>{{ profile.city|default:"Not Set" }}</span></li>
+                                <li>Phone: <span>{{ profile.phone_number }}</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock body %}

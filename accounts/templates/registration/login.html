@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+{% load static %}
+
+{% block body %}
+    <div class="job_details_area">
+        <div class="container">
+            <div class="row justify-content-center"> <div class="col-lg-6"> <div class="apply_job_form white-bg shadow-sm p-4">
+                        <h4 class="mb-4">Login to Your Account</h4>
+
+                        {# رسائل الخطأ لو اليوزر كتب بيانات غلط #}
+                        {% if form.errors %}
+                            <div class="alert alert-danger">
+                                <p>اسم المستخدم أو كلمة المرور غير صحيحة. حاول تاني.</p>
+                            </div>
+                        {% endif %}
+
+                        {# رسالة لو اليوزر حاول يدخل صفحة محتاجة صلاحيات #}
+                        {% if next %}
+                            {% if user.is_authenticated %}
+                                <div class="alert alert-warning">
+                                    حسابك ملوش صلاحية لدخول الصفحة دي. من فضلك سجل دخول بحساب مسموح له.
+                                </div>
+                            {% else %}
+                                <div class="alert alert-info">
+                                    من فضلك سجل دخول عشان تقدر تشوف الصفحة دي.
+                                </div>
+                            {% endif %}
+                        {% endif %}
+
+                        <form method="post" action="{% url 'login' %}">
+                            {% csrf_token %}    
+                            
+                            {% bootstrap_form form %}
+
+                            <div class="form-group mt-3">
+                                {% bootstrap_button button_type="submit" content="Login" button_class="boxed-btn3 w-100" %}
+                            </div>
+
+                            {# الـ Hidden input ده مهم جداً عشان يرجع اليوزر للصفحة اللي كان فيها بعد اللوجين #}
+                            <input type="hidden" name="next" value="{{ next }}">
+                        </form>
+
+                        <div class="mt-3 text-center">
+                            <p><a href="{% url 'password_reset' %}" class="text-muted">نسيت كلمة السر؟</a></p>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock body %}

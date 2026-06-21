@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+{% load static %}
+
+{% block body %}
+    <div class="job_details_area">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="apply_job_form white-bg shadow-sm p-4">
+                        <h4 class="mb-4">Create New Account</h4>
+
+                        {# عرض أخطاء الفورم بشكل عام لو موجودة #}
+                        {% if form.errors %}
+                            <div class="alert alert-danger">
+                                <p>فيه مشكلة في البيانات اللي دخلتها، راجع الحقول اللي تحت.</p>
+                            </div>
+                        {% endif %}
+
+                        {# فورم التسجيل #}
+                        <form method="post" action="{% url 'accounts:signup' %}"> 
+                            {% csrf_token %}    
+                            
+                            {# دي هتطلع كل حقول التسجيل (Username, Email, Password, etc.) #}
+                            {% bootstrap_form form %}
+
+                            <div class="form-group mt-3">
+                                {% bootstrap_button button_type="submit" content="Sign Up" button_class="boxed-btn3 w-100" %}
+                            </div>
+                        </form>
+
+                        <div class="mt-4 text-center border-top pt-3">
+                            <p>عندك حساب فعلاً؟ <a href="{% url 'login' %}" class="text-primary">سجل دخول من هنا</a></p>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock body %}

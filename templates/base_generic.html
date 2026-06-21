@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body %}
+
+{% load django_bootstrap5 %}
+
+    <!-- bradcam_area  -->
+
+    <!--/ bradcam_area  -->
+
+    <div class="job_details_area">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+               
+                    <div class="apply_job_form white-bg">
+                    
+                        <form action="" method="post" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                {% if form %}
+                                     {% bootstrap_form form %}
+                                {% endif %}     
+                                {% bootstrap_button button_type="submit" content="Submit" %}
+                          
+                       </form>
+
+                        
+                       
+                    </div>
+                </div>
+             
+            </div>
+        </div>
+    </div>
+
+{% endblock body %}
