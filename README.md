@@ -1,5 +1,10 @@
 # Wazzaf — Job Board Platform
 
+> ⚠️ This is a personal learning sandbox, not a production project. 
+> Used for experimenting with backend development and web security 
+> testing including file upload bypass, access control, and 
+> vulnerability research.
+> 
 A Django-based job board platform for managing job listings, employer/candidate interactions, and user account management.
 
 ## 🛠 Tech Stack
