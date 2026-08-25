@@ -1,50 +1,58 @@
-# Job Board Platform
+# Wazzaf — Job Board Platform
 
-This project is a comprehensive Job Board platform built with Django, designed to manage job listings, employer/candidate interactions, and user account management.
+A Django-based job board platform for managing job listings, employer/candidate interactions, and user account management.
 
 ## 🛠 Tech Stack
 
-* **Framework**: Django[cite: 7, 13]
-* **Database**: PostgreSQL[cite: 4, 11]
-* **Authentication**: Django Built-in Authentication & Signals[cite: 11, 13]
-* **Forms**: ModelForms for data handling[cite: 3, 10]
+- **Framework:** Django
+- **Database:** PostgreSQL
+- **Authentication:** Django Built-in Auth & Signals
+- **Forms:** ModelForms
 
 ---
 
-##  Project Structure
+## 🔗 URL Structure
 
-### 1. Job Module
-* **Models (`models.py`)**: Manages `Job` listings (with slug support), `Category` classification, and `Apply` submissions.
-* **Views (`views.py`)**: Handles job listing pagination, job detail display, application processing, and new job creation[cite: 7].
-* **Forms (`form.py`)**: Manages user input for job applications and job postings[cite: 3].
-* **URLs (`urls.py`)**: Routes for job browsing, detail pages, and adding new jobs[cite: 6].
+### Accounts
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET/POST | `/accounts/signup/` | Register a new user |
+| GET | `/accounts/profile/` | View user profile |
+| GET/POST | `/accounts/profile/edit/` | Edit user profile |
 
-### 2. Accounts Module
-* **Models (`models_2.py`)**: Handles `Profile` management, linked via `OneToOneField` to the User model, and `City` data[cite: 11].
-* **Authentication**: Automatic `Profile` creation using `post_save` signals upon user registration[cite: 11].
-* **Views (`views_2.py`)**: Manages signup logic, profile viewing, and editing[cite: 13].
-* **Forms (`forms.py`)**: Custom `SignUpForm` extending Django's `UserCreationForm`[cite: 10].
-
----
-
-##  Key Features
-
-* **Job Management**: Employers can post jobs, and candidates can apply to them with CV and cover letter uploads[cite: 4, 7].
-* **User Profiles**: Every user has an automated profile linked to their city and contact information[cite: 11].
-* **Clean Architecture**: Utilizes Django's modular structure to separate account logic from job posting logic[cite: 6, 12].
+### Jobs
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/job/` | List all jobs |
+| GET/POST | `/job/add` | Post a new job |
+| GET | `/job/<slug>/` | Job detail page |
 
 ---
 
-##  Installation & Usage
+## ✨ Key Features
 
-1. **Environment Setup**: Install dependencies within a virtual environment.
-2. **Database Migration**: Apply migrations to initialize the database schema:
-   ```bash
-   python manage.py makemigrations
-   python manage.py migrate
+- Job listings with slug support and pagination
+- CV and cover letter file uploads
+- Auto profile creation via Django Signals
+- Custom SignUp extending UserCreationForm
+- Clean modular architecture
 
+---
 
-Developer NotesFile Uploads:
- - The project uses ImageField and FileField for profile images, job images, and CVs; ensure your MEDIA_ROOT and MEDIA_URL are configured in settings.py[cite: 4, 11]
- - Slugging: Job titles are automatically converted to slugs using slugify during the save process[cite: 4].
- - Scalability: The structure is ready for REST API implementation via serializers.py in both modules when needed.  
+## 🚀 Installation
+
+```bash
+git clone https://github.com/Migoo0-ee/wazzaf
+cd wazzaf
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+---
+
+## 👤 Developer
+
+**Abdallah Mohamed (Migo)** — Backend Developer & Security Researcher
+
+[GitHub](https://github.com/Migoo0-ee)
